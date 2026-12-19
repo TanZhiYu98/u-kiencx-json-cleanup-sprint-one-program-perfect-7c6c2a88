@@ -5,20 +5,21 @@ const source = `const fs = require('node:fs');
 const records = JSON.parse(fs.readFileSync(0, 'utf8'));
 const firstById = new Map();
 
+// Keep only the first record seen for each id.
 for (const record of records) {
-  const id = record.id;
+  const recordId = record.id;
 
-  if (!firstById.has(id)) {
-    firstById.set(id, record);
+  if (!firstById.has(recordId)) {
+    firstById.set(recordId, record);
   }
 }
 
-const result = Array.from(firstById.values());
+const sortedRecords = Array.from(firstById.values());
 
 // Only the sign matters, even when the difference exceeds the safe integer range.
-result.sort((a, b) => a.id - b.id);
+sortedRecords.sort((a, b) => a.id - b.id);
 
-process.stdout.write(JSON.stringify(result));
+process.stdout.write(JSON.stringify(sortedRecords));
 `;
 
 fs.mkdirSync('/output', { recursive: true });
